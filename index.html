@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<title>今天允许你无聊一会儿 ☁️</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:#5d4d59;
+    background:linear-gradient(165deg,#fff2f4 0%,#fdeef6 38%,#eaf1ff 100%);
+    touch-action:manipulation;
+  }
+  /* 背景：慢慢飘的云、光斑和星星 */
+  .sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .glow{position:absolute;border-radius:50%;filter:blur(42px);opacity:.55}
+  .g1{width:260px;height:260px;background:#ffd9e2;top:-70px;left:-60px;animation:drift 14s ease-in-out infinite alternate}
+  .g2{width:300px;height:300px;background:#d9e6ff;bottom:-110px;right:-90px;animation:drift 18s ease-in-out infinite alternate-reverse}
+  .cloud{position:absolute;background:rgba(255,255,255,.72);border-radius:100px;filter:blur(.3px)}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+  .c1{width:120px;height:34px;top:12%;left:-20%;animation:floatx 26s linear infinite}
+  .c1::before{width:54px;height:54px;top:-24px;left:18px}
+  .c1::after{width:38px;height:38px;top:-16px;left:62px}
+  .c2{width:90px;height:26px;top:26%;left:-15%;animation:floatx 34s linear infinite 6s;opacity:.7}
+  .c2::before{width:42px;height:42px;top:-18px;left:14px}
+  .c3{width:150px;height:38px;bottom:14%;left:-25%;animation:floatx 40s linear infinite 12s;opacity:.6}
+  .c3::before{width:62px;height:62px;top:-28px;left:24px}
+  .star{position:absolute;color:#fff;font-size:14px;opacity:.8;animation:twinkle 3.6s ease-in-out infinite}
+  @keyframes drift{to{transform:translate(30px,40px)}}
+  @keyframes floatx{to{transform:translateX(160vw)}}
+  @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.9;transform:scale(1.2)}}
+
+  main{
+    position:relative;z-index:2;height:100%;overflow-y:auto;
+    display:flex;align-items:center;justify-content:center;padding:22px 16px;
+  }
+  .card{
+    width:100%;max-width:400px;padding:30px 22px 24px;text-align:center;
+    background:rgba(255,255,255,.62);
+    border:1px solid rgba(255,255,255,.85);
+    border-radius:30px;
+    box-shadow:0 18px 50px rgba(180,150,175,.18),inset 0 1px 0 rgba(255,255,255,.9);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .eyebrow{font-size:11px;letter-spacing:.18em;color:#b39aa9;margin:0 0 14px}
+  h1{font-size:26px;line-height:1.5;margin:0;font-weight:700;color:#574654;letter-spacing:.02em}
+  .sub{font-size:13px;color:#a1899c;margin:10px 0 0}
+
+  /* 小团子 */
+  .buddy{width:154px;height:146px;position:relative;margin:22px auto 4px;cursor:pointer;transition:transform .16s ease}
+  .buddy:active{transform:scale(.93) translateY(5px)}
+  .ear{position:absolute;top:2px;width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-bottom:34px solid #fffaf6}
+  .ear.l{left:14px;transform:rotate(-18deg)}
+  .ear.r{right:14px;transform:rotate(18deg)}
+  .face{position:absolute;left:7px;top:22px;width:140px;height:118px;border-radius:50% 50% 46% 46%;
+    background:#fffdfa;box-shadow:inset 0 -9px 0 #ffe9e4,0 12px 26px rgba(190,155,175,.22)}
+  .eye{position:absolute;top:46px;width:10px;height:14px;border-radius:50%;background:#5b4a56;animation:blink 5s infinite}
+  .eye.l{left:36px}.eye.r{right:36px}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+  .blush{position:absolute;top:64px;width:22px;height:10px;border-radius:50%;background:#ffc9d4;opacity:.75}
+  .blush.l{left:22px}.blush.r{right:22px}
+  .mouth{position:absolute;top:66px;left:68px;width:14px;height:8px;border-bottom:2px solid #8a7180;border-radius:0 0 14px 14px}
+  .paw{position:absolute;bottom:2px;width:34px;height:20px;border-radius:50% 50% 45% 45%;background:#fffaf6;box-shadow:0 -2px 0 #ffe9e4 inset}
+  .paw.l{left:34px;transform:rotate(-12deg)}.paw.r{right:34px;transform:rotate(12deg)}
+  .shadow{position:absolute;bottom:-6px;left:34px;width:86px;height:12px;border-radius:50%;background:rgba(180,150,175,.16)}
+
+  .hint{font-size:12px;color:#a1899c;margin:14px 0 18px;min-height:18px}
+
+  .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  button{
+    font:inherit;font-size:13px;color:#6b5567;cursor:pointer;
+    padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.9);
+    background:linear-gradient(135deg,#ffe6ec,#e9efff);
+    box-shadow:0 6px 16px rgba(180,150,175,.18);
+    transition:transform .12s ease,box-shadow .12s ease;
+  }
+  button:active{transform:translateY(2px) scale(.97);box-shadow:0 3px 8px rgba(180,150,175,.18)}
+  button.alt{background:linear-gradient(135deg,#fff3df,#ffe9f0)}
+
+  .note{
+    margin:20px auto 0;min-height:66px;max-width:320px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;line-height:1.8;color:#6a5565;
+    padding:14px 16px;border-radius:18px;
+    background:rgba(255,255,255,.55);border:1px dashed rgba(190,160,185,.45);
+    animation:fadein .45s ease;
+  }
+  .task{font-size:12px;color:#a1899c;margin:12px 0 0;min-height:16px;line-height:1.7}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  footer{margin-top:24px;font-size:11px;line-height:1.9;color:#b6a0b0}
+  footer span{opacity:.75}
+
+  #fx{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+  .p{position:absolute;font-size:20px;will-change:transform,opacity;animation:pop 1.15s ease-out forwards}
+  @keyframes pop{
+    0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0deg)}
+    18%{opacity:1}
+    100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.25) rotate(var(--rot))}
+  }
+  .banner{
+    position:fixed;left:50%;top:12%;transform:translateX(-50%);z-index:10;
+    background:rgba(255,255,255,.92);color:#6a5565;font-size:15px;font-weight:600;
+    padding:12px 22px;border-radius:999px;box-shadow:0 10px 30px rgba(180,150,175,.25);
+    animation:fadein .4s ease;white-space:nowrap;pointer-events:none;
+  }
+</style>
+</head>
+<body>
+<div class="sky">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="star" style="top:18%;left:12%">✦</div>
+  <div class="star" style="top:30%;right:14%;animation-delay:1.2s">✧</div>
+  <div class="star" style="bottom:22%;left:18%;animation-delay:2.1s">✦</div>
+  <div class="star" style="top:9%;right:28%;animation-delay:.7s">·</div>
+</div>
+
+<main>
+  <div class="card">
+    <p class="eyebrow">一份很小的 · 专门给你的东西</p>
+    <h1>今天允许你<br>无聊一会儿</h1>
+    <p class="sub">但不允许你不开心太久 ☁️</p>
+
+    <div class="buddy" id="buddy" role="button" aria-label="戳一下小团子">
+      <div class="ear l"></div><div class="ear r"></div>
+      <div class="face"></div>
+      <div class="eye l"></div><div class="eye r"></div>
+      <div class="blush l"></div><div class="blush r"></div>
+      <div class="mouth"></div>
+      <div class="paw l"></div><div class="paw r"></div>
+      <div class="shadow"></div>
+    </div>
+    <p class="hint" id="hint">戳我一下，我替你把无聊吃掉一口</p>
+
+    <div class="actions">
+      <button id="luckBtn">抽一句今天的好运 ✦</button>
+      <button id="boreBtn" class="alt">无聊消除器 ◌</button>
+    </div>
+
+    <div class="note" id="note">「不用立刻变开心，先变松一点就行。」</div>
+    <p class="task" id="task"></p>
+
+    <footer>给此刻有点无聊的你<br><span>来自一个不想让你无聊的人</span></footer>
+  </div>
+</main>
+
+<div id="fx"></div>
+
+<script>
+(function(){
+  var luck = [
+    "无聊不是你的错，是今天太没意思了。",
+    "我给你寄了一朵云，它迟到的话你就先吹口气。",
+    "今天没有任务，唯一 KPI 是好好发呆。",
+    "世界暂时没新鲜事，但你有我这一条。",
+    "允许自己什么都不做，十分钟起。",
+    "窗外那点光，是专门给你留的。",
+    "不开心可以续杯，但只能续到今晚九点。",
+    "你已经很棒了，具体棒在哪我下次再编。",
+    "别急着好起来，慢慢来比较快。",
+    "此刻唯一需要被哄的人，是你。",
+    "要不先喝口水？我在这儿等你回来。",
+    "没什么大事，就是想让你知道有人在惦记。"
+  ];
+  var poke = [
+    "咕噜咕噜～被摸到了。",
+    "再摸一下，我就不困了。",
+    "你戳我一下，无聊就少一口。",
+    "哎哟，我脸都戳圆了。",
+    "继续，我还能再吃两口无聊。",
+    "好啦好啦，分你一半好运 ✦"
+  ];
+  var tasks = [
+    "小任务：去找出屋里 3 个圆的东西 🔍",
+    "小任务：伸个懒腰，要伸到发出声音那种",
+    "小任务：随便拍一张窗外的天，发给我看",
+    "小任务：把手机倒过来看看，是不是也没变好玩 😌",
+    "小任务：给三秒后的自己比个耶 ✌️",
+    "小任务：去倒杯水，回来我还在"
+  ];
+  var fx = document.getElementById('fx');
+  var note = document.getElementById('note');
+  var hint = document.getElementById('hint');
+  var task = document.getElementById('task');
+  var taps = 0, last = 0;
+
+  function rnd(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function setNote(t){
+    note.textContent = "「" + t + "」";
+    note.style.animation = 'none';
+    void note.offsetWidth;
+    note.style.animation = 'fadein .45s ease';
+  }
+  function particle(x,y,spread){
+    var s = document.createElement('span');
+    var glyphs = ['✦','✿','♡','✧','·','☁'];
+    var colors = ['#ff9db3','#ffc48a','#9db8ff','#c8a6dd','#ffffff'];
+    s.className = 'p';
+    s.textContent = rnd(glyphs);
+    s.style.color = rnd(colors);
+    s.style.left = x + 'px';
+    s.style.top = y + 'px';
+    s.style.fontSize = (14 + Math.random()*16) + 'px';
+    var ang = Math.random()*Math.PI*2;
+    var dist = spread || (40 + Math.random()*70);
+    s.style.setProperty('--dx', Math.cos(ang)*dist + 'px');
+    s.style.setProperty('--dy', (Math.sin(ang)*dist - 30) + 'px');
+    s.style.setProperty('--rot', (Math.random()*180-90) + 'deg');
+    fx.appendChild(s);
+    setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 1250);
+  }
+  function burst(n){
+    for(var i=0;i<n;i++){
+      particle(Math.random()*innerWidth, innerHeight*(0.15+Math.random()*0.7), 90+Math.random()*90);
+    }
+  }
+
+  document.getElementById('buddy').addEventListener('click', function(e){
+    var r = this.getBoundingClientRect();
+    var x = r.left + r.width/2, y = r.top + r.height/2;
+    for(var i=0;i<5;i++) particle(x + (Math.random()*60-30), y + (Math.random()*30-15), 50);
+    hint.textContent = rnd(poke);
+    var now = Date.now();
+    taps = (now - last < 1400) ? taps + 1 : 1;
+    last = now;
+    if(taps === 7){
+      burst(34);
+      setNote("你笑一下，今天就过关了 ✿");
+      hint.textContent = "被你戳出满屏小花啦";
+      var b = document.createElement('div');
+      b.className = 'banner'; b.textContent = '✿ 今日通关：你笑了 ✿';
+      document.body.appendChild(b);
+      setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); }, 2600);
+      taps = 0;
+    }
+  });
+
+  document.getElementById('luckBtn').addEventListener('click', function(){
+    var r = this.getBoundingClientRect();
+    for(var i=0;i<6;i++) particle(r.left+r.width/2, r.top+r.height/2, 70);
+    setNote(rnd(luck));
+    task.textContent = "";
+  });
+
+  document.getElementById('boreBtn').addEventListener('click', function(){
+    var r = this.getBoundingClientRect();
+    for(var i=0;i<6;i++) particle(r.left+r.width/2, r.top+r.height/2, 70);
+    setNote("无聊已回收，请查收一个很小很小的任务 ↓");
+    task.textContent = rnd(tasks);
+  });
+
+  /* 点空白处也会冒小星星 */
+  document.addEventListener('click', function(e){
+    if(e.target.closest('button') || e.target.closest('.buddy')) return;
+    for(var i=0;i<3;i++) particle(e.clientX, e.clientY, 45);
+  });
+})();
+</script>
+</body>
+</html>
